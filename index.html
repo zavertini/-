@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d22">
+<title>Ошибки Ильи Новки и уроки Криса Мастики</title>
+<style>
+:root{color-scheme:dark;--bg:#03050d;--panel:#0a1020;--panel2:#101a30;--text:#f4f6ff;--muted:#9eabc8;--accent:#8d7cff;--cyan:#59d9f5;--line:#202c49;--good:#68dfa5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -8%,#111b3c 0,transparent 38%),radial-gradient(ellipse at 92% 24%,#101b31 0,transparent 32%),#03050d;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:34px 20px 24px;text-align:center;border-bottom:1px solid #202c49;background:#050914eF}
+.eyebrow{color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.12;margin:10px auto;max-width:900px}
+header p{color:var(--muted);margin:8px auto 0;max-width:650px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 12px;position:sticky;top:0;background:#050914ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:#172344;color:var(--text);transition:.18s}
+button:hover{border-color:var(--cyan);transform:translateY(-1px)}button.active,.primary{background:linear-gradient(120deg,#6656d9,#287eae);border-color:transparent}
+main{width:min(1100px,calc(100% - 28px));margin:25px auto 60px}
+.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(145deg,#0d1528f5,#080e1cf5);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 12px 40px #0002}
+h2{font-size:1.55rem;margin:0 0 8px}h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:.9rem}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.level{padding:18px;text-align:left;min-height:145px}.level strong{display:block;font-size:1.08rem;margin-bottom:5px}.level.selected{outline:2px solid var(--cyan);background:#1b3156}
+.piano-wrap{overflow-x:auto;padding:12px 0 6px}
+.piano{display:flex;position:relative;width:max-content;height:190px;margin:0 auto;padding:0 2px;touch-action:pan-x}
+.key{position:relative;flex:0 0 42px;width:42px;height:185px;border:1px solid #c6cce0;border-radius:0 0 7px 7px;background:linear-gradient(#fff,#dce3f2);color:#29304a;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;margin:0 1px;z-index:1}
+.key.black{flex:0 0 26px;width:26px;height:116px;background:linear-gradient(#30384e,#080d1b);border:1px solid #030611;color:#fff;margin-left:-16px;margin-right:-16px;z-index:2;border-radius:0 0 5px 5px;padding-bottom:7px}
+.key.pressed{background:#8cddf5!important;color:#071324}.key.black.pressed{background:#6958d8!important}
+.key .note-label{font-size:.72rem;pointer-events:none}
+.piano-hint{text-align:center;color:var(--muted);font-size:.85rem}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select{background:#0b1530;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;font:inherit}
+.staff{width:100%;max-width:680px;margin:14px auto;display:block;background:#f8f8fc;border-radius:12px}
+.staff-caption{text-align:center;color:var(--muted)}
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:14px 0}
+.chord-grid button{padding:13px}
+.chord-grid button.selected{border-color:var(--cyan);background:#21385d}
+.quiz-question{font-size:1.35rem;font-weight:750;margin:14px 0}
+.answers{display:flex;gap:9px;flex-wrap:wrap}
+.feedback{min-height:28px;margin-top:12px;font-weight:700}.good{color:var(--good)}.bad{color:#ff9aab}
+.progress{height:9px;border-radius:9px;background:#263354;overflow:hidden;margin-top:12px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .25s}
+footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid var(--line)}
+@media(max-width:600px){.card{padding:17px}.key{flex-basis:34px;width:34px;height:165px}.key.black{flex-basis:23px;width:23px;height:104px;margin-left:-12px;margin-right:-12px}.piano{height:170px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Музыкальная мастерская</div>
+  <h1>Ошибки Ильи Новки и уроки Криса Мастики</h1>
+  <p>Учись играть, разбирай ноты и аккорды или просто наслаждайся музыкой.</p>
+</header>
+<nav aria-label="Разделы сайта">
+  <button class="active" data-page="home">Главная</button>
+  <button data-page="piano">Пианино</button>
+  <button data-page="notes">Нотный стан</button>
+  <button data-page="chords">Аккорды</button>
+  <button data-page="practice">Практика</button>
+</nav>
+<main>
+<section class="page active" id="home">
+  <div class="card">
+    <div class="eyebrow">Выбери свой маршрут</div>
+    <h2>С какого уровня начнём?</h2>
+    <p class="muted">Уровень можно поменять в любой момент. Твои результаты практики сохраняются в этом браузере.</p>
+    <div class="levels">
+      <button class="level" data-level="beginner"><strong>🌱 С самого нуля</strong><span class="muted small">Клавиши, ноты, первые мелодии и простые аккорды.</span></button>
+      <button class="level" data-level="intermediate"><strong>🚀 Уже немного умею</strong><span class="muted small">Новые аккорды, ритм, обращения и более сложные мелодии.</span></button>
+      <button class="level" data-level="free"><strong>🎹 Просто поиграть</strong><span class="muted small">Свободное пианино, подсказки и быстрый повтор материала.</span></button>
+    </div>
+    <p id="levelStatus" class="feedback">Уровень пока не выбран.</p>
+  </div>
+  <div class="card">
+    <h2>Твоя музыкальная база</h2>
+    <div class="levels">
+      <div><h3>🎼 Нотный стан</h3><p class="muted small">Пять линий, скрипичный ключ и расположение нот.</p><button data-go="notes">Изучать ноты</button></div>
+      <div><h3>🎶 Аккорды</h3><p class="muted small">Состав аккордов и их звучание на клавиатуре.</p><button data-go="chords">Изучать аккорды</button></div>
+      <div><h3>✨ Практика</h3><p class="muted small">Короткие задания для проверки знаний.</p><button data-go="practice">Начать практику</button></div>
+    </div>
+  </div>
+  <div class="card"><h2>Твой прогресс</h2><p class="muted">Правильных ответов в тренировке: <strong id="scoreHome">0</strong></p><div class="progress"><div id="progressHome"></div></div></div>
+</section>
+
+<section class="page" id="piano">
+  <div class="card">
+    <h2>Виртуальное пианино</h2>
+    <p class="muted">Полная клавиатура на 88 клавиш — от Ля субконтроктавы до До пятой октавы. Нажимай мышкой или пальцем и прокручивай клавиатуру по горизонтали.</p>
+    <div class="piano-wrap"><div class="piano" id="pianoKeys"></div></div>
+    <div class="controls"><button class="primary" id="playScale">Сыграть гамму До мажор</button><button id="stopSound">Остановить звук</button><label class="small muted">Быстрый переход: <select id="octave"><option value="0">Нижний диапазон</option><option value="2">Ниже среднего</option><option value="4" selected>Средний диапазон</option><option value="6">Верхний диапазон</option></select></label></div>
+    <p class="piano-hint">Полный диапазон: 88 клавиш. На телефоне листай клавиатуру влево и вправо.</p>
+  </div>
+</section>
+
+<section class="page" id="notes">
+  <div class="card">
+    <h2>Обучение нотному стану</h2>
+    <p class="muted">Нотный стан состоит из пяти горизонтальных линий. В скрипичном ключе ноты на линиях снизу вверх: Ми, Соль, Си, Ре, Фа.</p>
+    <svg class="staff" viewBox="0 0 620 205" role="img" aria-label="Нотный стан со скрипичным ключом и нотами">
+      <rect x="0" y="0" width="620" height="205" rx="12" fill="#f8f8fc"/>
+      <g stroke="#34384a" stroke-width="2"><path d="M45 55H580 M45 77H580 M45 99H580 M45 121H580 M45 143H580"/></g>
+      <text x="52" y="137" font-size="96" fill="#292d40">𝄞</text>
+      <g fill="#292d40" font-size="15" font-weight="700" text-anchor="middle">
+        <ellipse cx="225" cy="143" rx="10" ry="7"/><text x="225" y="174">Ми</text>
+        <ellipse cx="300" cy="121" rx="10" ry="7"/><text x="300" y="174">Соль</text>
+        <ellipse cx="375" cy="99" rx="10" ry="7"/><text x="375" y="174">Си</text>
+        <ellipse cx="450" cy="77" rx="10" ry="7"/><text x="450" y="174">Ре</text>
+        <ellipse cx="525" cy="55" rx="10" ry="7"/><text x="525" y="174">Фа</text>
+      </g>
+    </svg>
+    <p class="staff-caption">Ноты на линиях скрипичного ключа: Ми — Соль — Си — Ре — Фа.</p>
+    <h3>Порядок нот</h3><p><strong>До · Ре · Ми · Фа · Соль · Ля · Си</strong>, затем последовательность повторяется выше.</p>
+    <p class="muted small">Между линиями тоже располагаются ноты. Например, между Ми и Соль находится Фа.</p>
+  </div>
+</section>
+
+<section class="page" id="chords">
+  <div class="card">
+    <h2>Изучение аккордов</h2>
+    <p class="muted">Выбери аккорд, посмотри, какие ноты в него входят, и нажми «Сыграть».</p>
+    <div class="chord-grid" id="chordList"></div>
+    <h3 id="chordName">До мажор (C)</h3>
+    <p id="chordInfo" class="muted">Ноты: До — Ми — Соль.</p>
+    <div class="piano-wrap"><div class="piano" id="chordKeys"></div></div>
+    <button class="primary" id="playChord">▶ Сыграть аккорд</button>
+  </div>
+  <div class="card"><h3>Как читать обозначения</h3><p><strong>C</strong> — До мажор, <strong>Am</strong> — Ля минор, <strong>F</strong> — Фа мажор, <strong>G</strong> — Соль мажор. Буква m обычно означает минорный аккорд.</p></div>
+</section>
+
+<section class="page" id="practice">
+  <div class="card">
+    <h2>Небольшая практика</h2>
+    <p class="muted">Выбери правильный ответ. За каждый правильный ответ начисляется балл.</p>
+    <div class="quiz-question" id="question">Какая нота идёт после До?</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="controls"><button class="primary" id="nextQuestion">Следующий вопрос</button><span class="muted">Баллы: <strong id="score">0</strong></span></div>
+  </div>
+</section>
+</main>
+<footer>Ошибки Ильи Новки и уроки Криса Мастики · Учись в своём темпе ✦</footer>
+<script>
+const $=s=>document.querySelector(s);
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+let level=localStorage.getItem('pianoLevel')||'';
+const levelNames={beginner:'С самого нуля',intermediate:'Уже немного умею',free:'Просто поиграть'};
+function updateLevel(){document.querySelectorAll('.level').forEach(b=>b.classList.toggle('selected',b.dataset.level===level));$('#levelStatus').textContent=level?'Выбран режим: '+levelNames[level]: 'Уровень пока не выбран.'}
+document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{level=b.dataset.level;localStorage.setItem('pianoLevel',level);updateLevel()}));updateLevel();
+
+let audioCtx=null,activeOsc=[];
+function playFreq(freq,duration=.65){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.22,audioCtx.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration+.03);activeOsc.push(osc);osc.onended=()=>activeOsc=activeOsc.filter(o=>o!==osc)}
+function stopSound(){activeOsc.forEach(o=>{try{o.stop()}catch(e){}});activeOsc=[]}
+const semis=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const names={'C':'До','C#':'До♯','D':'Ре','D#':'Ре♯','E':'Ми','F':'Фа','F#':'Фа♯','G':'Соль','G#':'Соль♯','A':'Ля','A#':'Ля♯','B':'Си'};
+const black=new Set(['C#','D#','F#','G#','A#']);
+function midiFor(n,oct){return 12*(oct+1)+semis.indexOf(n)}
+function makePiano(target,oct=4,highlight=[]){
+ const el=$(target);el.innerHTML='';
+ // Основное пианино — 88 клавиш; схема аккорда — одна октава.
+ const start=target==='#chordKeys'?60:21,end=target==='#chordKeys'?71:108;
+ for(let midi=start;midi<=end;midi++){
+   const pitch=((midi%12)+12)%12,n=semis[pitch],isBlack=black.has(n),noteOct=Math.floor(midi/12)-1;
+   const key=document.createElement('button');key.className='key'+(isBlack?' black':'');
+   if(highlight.includes(n))key.classList.add('pressed');
+   const label=(isBlack?n:names[n])+(pitch===0?noteOct:'');
+   key.innerHTML='<span class="note-label">'+label+'</span>';
+   key.setAttribute('aria-label',names[n]+' '+noteOct);
+   key.addEventListener('click',()=>playFreq(440*Math.pow(2,(midi-69)/12)));
+   el.appendChild(key);
+ }
+}
+function currentOct(){return Number($('#octave')?.value||4)}
+makePiano('#pianoKeys',4);
+$('#octave').addEventListener('change',()=>{const wrap=$('#pianoKeys').parentElement;const target=Math.max(0,Math.min(7,currentOct()));wrap.scrollTo({left:target*7*42,behavior:'smooth'});});
+$('#stopSound').addEventListener('click',stopSound);
+$('#playScale').addEventListener('click',async()=>{stopSound();const ns=['C','D','E','F','G','A','B','C'];for(const n of ns){playFreq(440*Math.pow(2,(midiFor(n,4)-69)/12),.32);await new Promise(r=>setTimeout(r,350));}});
+const chords=[
+ {id:'C',name:'До мажор (C)',notes:['C','E','G']},{id:'Am',name:'Ля минор (Am)',notes:['A','C','E']},
+ {id:'F',name:'Фа мажор (F)',notes:['F','A','C']},{id:'G',name:'Соль мажор (G)',notes:['G','B','D']},
+ {id:'Dm',name:'Ре минор (Dm)',notes:['D','F','A']},{id:'Em',name:'Ми минор (Em)',notes:['E','G','B']},
+ {id:'E',name:'Ми мажор (E)',notes:['E','G#','B']},{id:'D',name:'Ре мажор (D)',notes:['D','F#','A']}
+];
+let selected=chords[0];
+function renderChords(){const list=$('#chordList');list.innerHTML='';chords.forEach(c=>{const b=document.createElement('button');b.textContent=c.id;b.classList.toggle('selected',c===selected);b.addEventListener('click',()=>{selected=c;renderChords()});list.appendChild(b)});$('#chordName').textContent=selected.name;$('#chordInfo').textContent='Ноты: '+selected.notes.map(n=>names[n]).join(' — ')+'.';makePiano('#chordKeys',4,selected.notes)}
+renderChords();
+$('#playChord').addEventListener('click',()=>selected.notes.forEach(n=>playFreq(440*Math.pow(2,(midiFor(n,4)-69)/12),1.1)));
+let score=Number(localStorage.getItem('pianoScore')||0),current=null,answered=false;
+const questions=[
+ {q:'Какая нота идёт после До?',a:['Ре','Ми','Соль'],c:'Ре',why:'Порядок нот: До, Ре, Ми, Фа, Соль, Ля, Си.'},
+ {q:'Сколько линий в нотном стане?',a:['Пять','Четыре','Шесть'],c:'Пять',why:'В нотном стане пять горизонтальных линий.'},
+ {q:'Какие ноты входят в аккорд До мажор (C)?',a:['До — Ми — Соль','До — Ре — Фа','Ре — Фа — Ля'],c:'До — Ми — Соль',why:'Трезвучие До мажор состоит из До, Ми и Соль.'},
+ {q:'Что обычно означает маленькая буква m в Am?',a:['Минор','Мажор','Громкость'],c:'Минор',why:'Буква m в обозначении аккорда обычно означает минор.'},
+ {q:'Какая нота находится на первой нижней линии скрипичного ключа?',a:['Ми','Соль','Си'],c:'Ми',why:'На линиях снизу вверх: Ми, Соль, Си, Ре, Фа.'}
+];
+function nextQ(){current=questions[Math.floor(Math.random()*questions.length)];answered=false;$('#question').textContent=current.q;$('#answers').innerHTML='';$('#feedback').textContent='';current.a.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.addEventListener('click',()=>answer(a));$('#answers').appendChild(b)})}
+function answer(a){if(answered)return;answered=true;const ok=a===current.c;if(ok){score++;localStorage.setItem('pianoScore',score);$('#feedback').textContent='Верно! '+current.why;$('#feedback').className='feedback good'}else{$('#feedback').textContent='Пока неверно. Правильный ответ: '+current.c+'. '+current.why;$('#feedback').className='feedback bad'}$('#score').textContent=score;$('#scoreHome').textContent=score;$('#progressHome').style.width=Math.min(100,score*10)+'%';}
+$('#nextQuestion').addEventListener('click',nextQ);$('#score').textContent=score;$('#scoreHome').textContent=score;$('#progressHome').style.width=Math.min(100,score*10)+'%';nextQ();
+</script>
+</body>
+</html>
